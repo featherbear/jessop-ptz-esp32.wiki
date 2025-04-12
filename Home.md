@@ -8,14 +8,20 @@
 |4|4|White|+ve|
 |5|3|Blue|Down|
 |6|2|Yellow|Left|
-|7|7|Pink|Speed (+ve)|
+|7|7|Pink|Speed|
 
-Pins 1 and 7 connected with a 20 kΩ variable resistor
+* In order to move, +ve is connected to Up/Down (and/or) Left/Right
+* Pins 1 and 7 are connected with a 20 kΩ variable resistor
+  * When Speed is pulled to ground, the panning speed is slow
+  * When Speed is kept high, the panning speed is fast
 
 ## Notes
 
 * It somehow knows its position, because the automatic modes can go to 0, 30, 60, 90. 
   * Can we report these values too somehow?
+* I'm going to skip the speed control, because I don't have a DAC pin available on the ESP32
+  * And PWM doesn't sound great idk
+  * This pan-tilt head doesn't move _that_ fast anyway
 * Idk how to open up the unit lol
 
 ## Power
@@ -30,6 +36,17 @@ Pins 1 and 7 connected with a 20 kΩ variable resistor
   * Pan-Tilt ~ 300mA (?)
 * An ESP32 uses at least 80mA-ish, so it won't fit a standard USB port's power budget (500mA @ 5V)
   * Need like 5V 1A
+
+---
+
+## VISCA over UDP
+
+I want to be able to use this with VISCA over UDP, which is implemented in [obs-ptz](https://github.com/glikely/obs-ptz).  
+Can't find any libraries to do this for me...  
+
+Then I can re-use this in the mod for the other pan-tilt head I worked on
+
+---
 
 ## The same things
 
